@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clayver is a private world for ideas. Give your ideas shape."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2d9bd"><title>Clayver | A private world for ideas</title><link rel="stylesheet" href="clayver.css"></head>
+<body>
+<main>
+ <h1 class="sr">Clayver: a private world for ideas</h1>
+ <section class="scene" aria-label="Clayver's clay city">
+ <img width="1672" height="941" fetchpriority="high" src="clayver-city.png" alt="A glowing clay city with a Front Page plaza, CoStudy and FETS.Live studios, and an Archive.">
+ <div hidden class="headline" id="headline"><span class="sr">Latest idea: </span><span id="headline-text"></span></div>
+ <span class="city-brand" aria-hidden="true">CLAYVER</span>
+ <button class="hot search" data-open="search" aria-label="Search ideas"></button>
+ <button class="hot costudy" data-open="costudy" aria-label="Open CoStudy studio"></button>
+ <button class="hot fets" data-open="fets" aria-label="Open FETS.Live studio and Work Log"></button>
+ <button class="hot archive" data-open="archive" aria-label="Open idea Archive"></button>
+ <button class="hot jam" data-open="jam" aria-label="Let’s jam on the latest idea"></button>
+ <button class="hot capture" data-open="capture" aria-label="Capture idea"></button>
+ </section>
+ <section class="compact" aria-label="Explore Clayver">
+ <h2>Front Page</h2><p id="compact-latest">What if every idea had someone to build it with?</p>
+ <nav aria-label="Clayver actions"><button class="primary" data-open="capture">Capture idea</button><button data-open="jam">Let’s jam</button><button data-open="costudy">CoStudy</button><button data-open="fets">FETS.Live</button><button data-open="archive">Archive</button><button data-open="search">Search</button></nav>
+ </section>
+ <p class="sr" id="announce" role="status"></p>
+</main>
+<dialog id="drawer" aria-labelledby="dialog-title">
+ <section class="drawer">
+ <header><h2 id="dialog-title"></h2><button type="button" id="close" aria-label="Close">×</button></header>
+ <div id="dialog-body"></div>
+ </section>
+</dialog>
+<script src="clayver.js" defer></script></body></html>
