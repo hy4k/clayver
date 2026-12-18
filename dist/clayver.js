@@ -15,7 +15,10 @@ function renderLatest(animate=false){
  const box=by('headline');
  box.hidden=!ideas.length;
  by('headline-text').textContent=ideas[0]?.text||'';
- by('compact-latest').textContent=ideas[0]?.text||example;
+ const mobileLatest=by('compact-latest');
+ mobileLatest.textContent=ideas[0]?.text||example;
+ by('edition-label').textContent=ideas.length?'Latest idea':'Sample idea';
+ if(animate){mobileLatest.classList.remove('mobile-arrive');void mobileLatest.offsetWidth;mobileLatest.classList.add('mobile-arrive');}
  if(animate){box.classList.remove('new-headline');void box.offsetWidth;box.classList.add('new-headline');}
 }
 function addButton(label,fn){

@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clayver is a private world for ideas. Give your ideas shape."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2d9bd"><title>Clayver | A private world for ideas</title><link rel="stylesheet" href="clayver.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clayver is a little clay city for your next big idea."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2d9bd"><title>Clayver | Give your ideas shape</title><link rel="stylesheet" href="clayver.css?v=mobile1"></head>
 <body>
 <main>
- <h1 class="sr">Clayver: a private world for ideas</h1>
+ <h1 class="sr">Clayver: give your ideas shape</h1>
+ <header class="phone-masthead" aria-hidden="true"><span>Clayver<span class="masthead-dot">.</span></span><small>A little world for ideas</small></header>
  <section class="scene" aria-label="Clayver's clay city">
  <img width="1672" height="941" fetchpriority="high" src="clayver-city.png" alt="A glowing clay city with a Front Page plaza, CoStudy and FETS.Live studios, and an Archive.">
  <div hidden class="headline" id="headline"><span class="sr">Latest idea: </span><span id="headline-text"></span></div>
@@ -15,8 +16,13 @@
  <button class="hot capture" data-open="capture" aria-label="Capture idea"></button>
  </section>
  <section class="compact" aria-label="Explore Clayver">
- <h2>Front Page</h2><p id="compact-latest">What if every idea had someone to build it with?</p>
- <nav aria-label="Clayver actions"><button class="primary" data-open="capture">Capture idea</button><button data-open="jam">Let’s jam</button><button data-open="costudy">CoStudy</button><button data-open="fets">FETS.Live</button><button data-open="archive">Archive</button><button data-open="search">Search</button></nav>
+ <article class="mobile-edition" aria-labelledby="edition-title">
+  <header><h2 id="edition-title">Front Page</h2><span id="edition-label">Sample idea</span></header>
+  <p id="compact-latest">What if every idea had someone to build it with?</p>
+  <div class="edition-actions"><button class="primary" data-open="capture"><span aria-hidden="true">＋</span> Capture idea</button><button data-open="jam">Let’s jam</button></div>
+ </article>
+ <nav class="districts" aria-label="Explore Clayver"><button data-open="costudy"><strong>CoStudy</strong><small>Resident studio</small></button><button data-open="fets"><strong>FETS.Live</strong><small>Work Log studio</small></button><button data-open="archive"><strong>Archive</strong><small>Earlier ideas</small></button><button data-open="search"><strong>Search</strong><small>Find an idea</small></button></nav>
+ <p class="local-note">Ideas stay in this browser. They aren’t synced or shared.</p>
  </section>
  <p class="sr" id="announce" role="status"></p>
 </main>
@@ -26,4 +32,4 @@
  <div id="dialog-body"></div>
  </section>
 </dialog>
-<script src="clayver.js" defer></script></body></html>
+<script src="clayver.js?v=mobile1" defer></script></body></html>

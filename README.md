@@ -17,4 +17,4 @@ Captured ideas are stored only in this browser on this exact site address. The
 prior ChatGPT Site and clayver.in have separate storage; nothing is imported or
 synced automatically. No captured ideas or secrets belong in Git.
 
-To host privately, serve only the contents of `dist/`. See `deploy/README.md`.
+For the temporary public preview, the landing page does not require a site login. An idea entered here is local to the browser profile, so avoid entering sensitive material on a shared device. Serve only the contents of `dist/`; see `deploy/README.md`.
