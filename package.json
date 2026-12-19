@@ -1,0 +1,1 @@
+{"name":"clayver-sync","private":true,"scripts":{"build":"esbuild src/sync.js --bundle --format=esm --minify --legal-comments=linked --outfile=dist/sync/sync.js"},"dependencies":{"@supabase/supabase-js":"2.120.1"},"devDependencies":{"esbuild":"0.28.2"}}
