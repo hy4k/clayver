@@ -33,7 +33,7 @@ function list(q, target, includeLatest){
  target.append(ul);
 }
 function open(which){
- const labels={capture:'Capture idea',search:'Search ideas',archive:'Archive',jam:'Let’s jam',costudy:'CoStudy Studio',fets:'FETS.Live Studio'};
+ const labels={capture:'Capture idea',search:'Search ideas',archive:'Archive',jam:'Let’s jam',fets:'FETS.Live Studio'};
  if(!labels[which])return;
  title.textContent=labels[which];
  body.replaceChildren();
@@ -66,10 +66,6 @@ function open(which){
   body.append(node('blockquote',ideas[0]?.text||example));
   paragraph('What is the smallest thing you could try to find out if this idea is worth building?');
   notice('Example Resident prompt. No AI service is connected in this version.');
- }else if(which==='costudy'){
-  paragraph('Resident preview');
-  body.append(node('blockquote','Would one learner know what to study next from the mock result alone?'));
-  notice('Illustrative prompt, not an AI reply or actual test result.');
  }else{
   paragraph('Work Log preview');
   const ul=node('ul');ul.className='item-list';

@@ -18,3 +18,16 @@ prior ChatGPT Site and clayver.in have separate storage; nothing is imported or
 synced automatically. No captured ideas or secrets belong in Git.
 
 For the temporary public preview, the landing page does not require a site login. An idea entered here is local to the browser profile, so avoid entering sensitive material on a shared device. Serve only the contents of `dist/`; see `deploy/README.md`.
+
+## CoStudy Studio
+
+Open the CoStudy building or phone tile to enter `/costudy/`. The studio
+separates public project links from a suggested next step and a browser-local
+handoff log. It does not infer a live release from a repository, or connect to
+GitHub, ChatGPT, or CoStudy to sync work history.
+
+Handoffs are stored separately from Clayver ideas under
+`clayver.costudy.handoff.v1`. Do not commit real handoffs, tokens, or any
+nonpublic workspace details. This version includes a Resident prompt preview,
+not an AI integration. Other landing-page controls retain their existing
+behavior; no DNS, authentication or database changes are required.
