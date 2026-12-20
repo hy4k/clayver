@@ -66,7 +66,7 @@ async function checkUser(callbackError=false) {
   if(run!==epoch) return;
   if(!data.session) {
     show('signin',true);
-    status(callbackError ? 'That link didn’t open this session. Request a fresh link in this browser.' : '');
+    status(callbackError ? 'That link didn’t sign you in. Request a fresh link and open it on this device in the same browser.' : '');
     return;
   }
   const {data:userData,error}=await client.auth.getUser();
@@ -94,11 +94,17 @@ $('signin').addEventListener('submit',async e=>{
   e.preventDefault();
   button('signin').disabled=true;
   try {
-    await client.auth.signInWithOtp({email:$('email').value.trim(),options:{
+    const {error}=await client.auth.signInWithOtp({email:$('email').value.trim(),options:{
       shouldCreateUser:false,emailRedirectTo:syncUrl
     }});
-    status('If this email can sign in, a link will arrive shortly. Open it in this browser.');
-  } catch {status('Couldn’t send the request. Check your connection and try again.');}
+    // Keep account eligibility private; never display provider details.
+    const eligibilityCodes=['user_not_found','signup_disabled','email_not_confirmed','user_banned'];
+    if(error && !eligibilityCodes.includes(error.code)) {
+      status('Couldn’t confirm a sign-in link. Wait a few minutes before trying again.');
+      return;
+    }
+    status('If a sign-in link arrives, open the latest one on this device and in the same browser.');
+  } catch {status('Couldn’t confirm a sign-in link. Check your connection and try again.');}
   finally {button('signin').disabled=false;}
 });
 $('logout').addEventListener('click',async ()=>{
