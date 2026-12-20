@@ -1,29 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clayver is a little clay city for your next big idea."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2d9bd"><title>Clayver | Give your ideas shape</title><link rel="stylesheet" href="clayver.css?v=studio1"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clayver is a little clay city for your next big idea."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2d9bd"><title>Clayver | Give your ideas shape</title><link rel="stylesheet" href="clayver.css?v=soft-clay-preview"></head>
 <body>
 <main>
  <h1 class="sr">Clayver: give your ideas shape</h1>
- <header class="phone-masthead" aria-hidden="true"><span>Clayver<span class="masthead-dot">.</span></span><small>A little world for ideas</small></header>
  <section class="scene" aria-label="Clayver's clay city">
  <img width="1672" height="941" fetchpriority="high" src="clayver-city.png" alt="A glowing clay city with a Front Page plaza, CoStudy and FETS.Live studios, and an Archive.">
  <div hidden class="headline" id="headline"><span class="sr">Latest idea: </span><span id="headline-text"></span></div>
  <span class="city-brand" aria-hidden="true">CLAYVER</span>
  <button class="hot search" data-open="search" aria-label="Search ideas"></button>
- <a class="hot costudy" href="costudy/" aria-label="Open CoStudy studio"></a>
- <button class="hot fets" data-open="fets" aria-label="Open FETS.Live studio and Work Log"></button>
- <button class="hot archive" data-open="archive" aria-label="Open idea Archive"></button>
+ <a class="hot costudy" href="costudy/index.html" aria-label="Open CoStudy studio"></a>
+ <a class="hot fets" href="fets-live/index.html" aria-label="Open FETS.Live studio"></a>
+ <a class="hot invigilia-hot" href="invigilia/index.html" aria-label="Open Invigilia studio"><span>Invigilia</span></a>
+ <button class="archive-switch" type="button" data-open="archive">Archive</button>
  <button class="hot jam" data-open="jam" aria-label="Let’s jam on the latest idea"></button>
+ <a class="wonderloop-pin" href="wonderloop/index.html"><span class="seed-mark" aria-hidden="true">✦</span><span><strong>Wonderloop</strong><small>Parked idea</small></span></a>
  <button class="hot capture" data-open="capture" aria-label="Capture idea"></button>
  </section>
- <section class="compact" aria-label="Explore Clayver">
- <article class="mobile-edition" aria-labelledby="edition-title">
-  <header><h2 id="edition-title">Front Page</h2><span id="edition-label">Sample idea</span></header>
-  <p id="compact-latest">What if every idea had someone to build it with?</p>
-  <div class="edition-actions"><button class="primary" data-open="capture"><span aria-hidden="true">＋</span> Capture idea</button><button data-open="jam">Let’s jam</button></div>
- </article>
- <nav class="districts" aria-label="Explore Clayver"><a class="district-link" href="costudy/"><strong>CoStudy</strong><small>Resident studio</small></a><button data-open="fets"><strong>FETS.Live</strong><small>Work Log studio</small></button><button data-open="archive"><strong>Archive</strong><small>Earlier ideas</small></button><button data-open="search"><strong>Search</strong><small>Find an idea</small></button></nav>
- <p class="local-note">Ideas stay in this browser. They aren’t synced or shared.</p>
- </section>
+<section class="phone-city" aria-label="Clayver city">
+ <img class="city-portrait" src="clayver-mobile.webp" width="910" height="1728" alt="" fetchpriority="high">
+ <header class="city-toolbar"><span class="phone-wordmark">Clayver<span>.</span></span><div><button type="button" data-open="search">Search</button><button type="button" data-open="archive">Archive</button></div></header>
+ <a class="building building-study" href="costudy/index.html"><strong>CoStudy</strong></a>
+ <a class="building building-fets" href="fets-live/index.html"><strong>FETS.Live</strong></a>
+ <div class="phone-front"><span id="edition-label">Front Page</span><p id="compact-latest"></p></div>
+ <a class="building building-invigilia" href="invigilia/index.html"><strong>Invigilia</strong></a>
+ <a class="building building-wonder" href="wonderloop/index.html"><strong>Wonderloop</strong></a>
+ <div class="city-actions"><button class="clay-capture" type="button" data-open="capture">＋ Capture idea</button><button type="button" data-open="jam">Let’s jam</button></div>
+</section>
  <p class="sr" id="announce" role="status"></p>
 </main>
 <dialog id="drawer" aria-labelledby="dialog-title">
@@ -32,4 +34,4 @@
  <div id="dialog-body"></div>
  </section>
 </dialog>
-<script src="clayver.js?v=studio1" defer></script></body></html>
+<script src="clayver.js?v=studios-preview" defer></script></body></html>

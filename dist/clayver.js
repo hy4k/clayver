@@ -17,7 +17,7 @@ function renderLatest(animate=false){
  by('headline-text').textContent=ideas[0]?.text||'';
  const mobileLatest=by('compact-latest');
  mobileLatest.textContent=ideas[0]?.text||example;
- by('edition-label').textContent=ideas.length?'Latest idea':'Sample idea';
+ by('edition-label').textContent=ideas.length?'Latest idea':'Front Page';
  if(animate){mobileLatest.classList.remove('mobile-arrive');void mobileLatest.offsetWidth;mobileLatest.classList.add('mobile-arrive');}
  if(animate){box.classList.remove('new-headline');void box.offsetWidth;box.classList.add('new-headline');}
 }

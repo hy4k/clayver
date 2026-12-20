@@ -41,3 +41,36 @@
 }
 
 .district-link{color:inherit;text-decoration:none}.district-link:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+.scene .wonderloop-pin{position:absolute;z-index:3;left:4%;top:80%;display:flex;align-items:center;gap:.8cqw;padding:.55cqw 1.1cqw .6cqw .65cqw;text-decoration:none;color:#4b2a1b;background:linear-gradient(145deg,#fff0d0,#edbd93);border:1px solid #ffebc6;border-radius:1.05cqw;box-shadow:inset 0 .12cqw .32cqw #fff5d8,0 .26cqw 0 #9e664b,0 .42cqw 1.2cqw #71432a67;line-height:1.2}.wonderloop-pin .seed-mark{font-size:1.9cqw;background:#fff2d8;border-radius:.65cqw;padding:.24cqw .5cqw}.wonderloop-pin strong,.wonderloop-pin small{display:block}.wonderloop-pin strong{font:700 1.65cqw Georgia,serif}.wonderloop-pin small{font-size:max(.65rem,.78cqw)}.wonderloop-pin:focus-visible{outline:3px solid #482611;outline-offset:4px}.wonderloop-pin:hover{background:#fff0d0}.compact .district-link.wonderloop-tile{grid-column:1/-1;background:linear-gradient(145deg,#fff0d0,#edbd93)}@media(max-width:760px),(max-width:900px) and (orientation:portrait){.scene .wonderloop-pin{display:none}}
+
+.scene .archive-switch{position:absolute;z-index:3;left:69%;top:1.6%;height:6.9%;min-width:11.8%;display:grid;place-items:center;background:linear-gradient(150deg,#f9dfbb,#eccaab);box-shadow:inset 0 .1cqw .3cqw #fff3dc,0 .25cqw .42cqw #57301b50;color:#4b2a1b;font-size:clamp(.73rem,1.27cqw,1.1rem);font-weight:700;border:1px solid #ffebd099;border-radius:100vw;padding:0 1.1cqw}.scene .invigilia-hot{left:2.7%;top:38.6%;width:25%;height:38%;color:#462817}.invigilia-hot span{position:absolute;top:80.5%;left:37%;width:62%;min-height:17%;display:grid;place-items:center;background:linear-gradient(170deg,#f7d9b6,#d6a173);border:1px solid #f3cfac;border-radius:.7cqw;box-shadow:0 .19cqw .4cqw #5c362455,inset 0 .11cqw .2cqw #ffedcf;transform:rotate(-9deg);font:bold 2.15cqw/1 Georgia,serif}.archive-switch:focus-visible,.phone-city :focus-visible{outline:3px solid #593212;outline-offset:4px}.phone-city{display:none}
+@media(max-width:900px) and (orientation:portrait){
+ body{min-height:100svh;background:#d1ac99}
+ main{width:100%;max-width:none;margin:0;padding:0}
+ main>.scene{display:none}
+ .phone-city{display:block;position:relative;isolation:isolate;width:100%;height:100svh;min-height:510px;overflow:hidden;container-type:inline-size}
+ /* Match the desktop's ivory highlights and muted rose-clay shadows.
+    Keep the grade on the artwork, not on text or touch controls. */
+ .city-portrait{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:fill;filter:saturate(.73) contrast(.97) brightness(1.045)}
+ .phone-city::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% -5%,#fff0df39,transparent 64%),linear-gradient(145deg,transparent 18%,#d4acb019 60%,#9d7b8c2c);mix-blend-mode:normal}
+ .city-toolbar,.city-actions{position:absolute;inset-inline:max(12px,4%);display:flex;justify-content:space-between;align-items:center;gap:6px}
+ .city-toolbar{top:max(3%,calc(env(safe-area-inset-top) + 8px))}.city-toolbar>div{display:flex;gap:6px}
+ .phone-wordmark{font:700 clamp(1.7rem,8cqw,4rem) Georgia,serif;letter-spacing:-.06em;text-shadow:0 1px 1px #fff1d5}.phone-wordmark span{color:#854d37}
+ .phone-city button{border:1px solid #fff0df;border-radius:100px;background:linear-gradient(150deg,#f8e7d3,#dfbfa8);color:#492916;box-shadow:0 2px 0 #76514166,0 5px 9px #4b2d2430,inset 0 1px 1px #fff1e5;min-width:44px;min-height:44px;padding:6px 12px;font-size:clamp(.77rem,3.55cqw,1.1rem);font-weight:760;line-height:1.15}
+ .building{position:absolute;display:flex;align-items:flex-end;justify-content:center;text-decoration:none;color:#4a2713;left:2.2%;width:40.4%;top:13.4%;height:25.2%;padding:0 2px 2.2%;border-radius:30% 30% 15% 15%;text-align:center;touch-action:manipulation}
+ .building strong{font:700 clamp(1.02rem,5.1cqw,2.8rem)/1 Georgia,serif;text-shadow:0 1px #fff1d8;letter-spacing:-.035em}
+ .building:active{background:#ffeac62e}
+ .building-fets,.building-wonder{left:57.2%}
+ .building-invigilia,.building-wonder{top:53.6%;height:25.8%;padding-bottom:2.1%}
+ .phone-front{position:absolute;left:35.5%;width:29%;top:40%;height:9.4%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.3cqw;text-align:center;color:#512d16;overflow:hidden}
+ .phone-front>span{font-size:clamp(.5rem,2.25cqw,1.1rem);font-weight:850;letter-spacing:.09em;text-transform:uppercase;line-height:1.15}
+ #compact-latest{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;margin:0;font:700 clamp(.7rem,3.25cqw,1.58rem)/1.06 Georgia,serif;overflow:hidden;overflow-wrap:anywhere}
+ .city-actions{inset-inline:14%;bottom:max(5.1%,calc(env(safe-area-inset-bottom) + 8px));justify-content:center;flex-wrap:wrap;gap:9px}
+ .city-actions button{padding-inline:13px}.city-actions .clay-capture{background:linear-gradient(#a06148,#804831);color:#fff7ec;border-color:#e8c3a9}
+}
+@media(max-width:350px) and (orientation:portrait){.city-toolbar{inset-inline:3%}.city-toolbar button{padding-inline:9px}.city-actions{inset-inline:8%}}
+@media(prefers-reduced-motion:no-preference){.phone-front .mobile-arrive{animation:mobile-arrive .38s ease-out}}
+
+/* Keep the screen-reader status from adding a pixel of page scroll. */
+#announce{position:fixed;top:0;left:0}
