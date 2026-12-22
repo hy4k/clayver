@@ -100,3 +100,18 @@
  .phone-city .city-actions .clay-capture{background:#9a4a28;color:#fff7ec;border-color:#e8c3a9}
  @media(max-height:420px){.mobile-dock{width:min(420px,95%);left:50%;transform:translateX(-50%)}.pan-hint{display:none}.city-toolbar{width:min(360px,95%)}}
 }
+
+/* Floating, independent clay controls: the city continues under every control. */
+@media(max-width:760px), (max-width:900px) and (orientation:portrait){
+ .phone-city .city-toolbar{background:transparent;backdrop-filter:none;border:0;box-shadow:none;padding:0}
+ .phone-city .phone-wordmark{padding:6px 11px;border:1px solid #fff2df;border-radius:16px;background:#f5dfc9eb;box-shadow:0 3px 10px #52332129}
+ .mobile-dock{inset:0;padding:0;width:auto;transform:none;border:0;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none;pointer-events:none}
+ .mobile-studios{position:absolute;inset:0;display:block;pointer-events:none}
+ .mobile-studios a{position:absolute;pointer-events:auto;display:grid;place-items:center;padding:8px 12px;min-height:44px;border-radius:100px;border:1px solid #fff0d6;background:#f7e0c5ed;box-shadow:0 3px 0 #a36c4073,0 6px 14px #59351e39;font:750 clamp(.8rem,3.5cqw,1rem)/1.1 Georgia,serif;color:#482711}
+ .mobile-studios a:nth-child(1){top:18%;left:9px}.mobile-studios a:nth-child(2){top:18%;right:9px}
+ .mobile-studios a:nth-child(3){bottom:17%;left:9px}.mobile-studios a:nth-child(4){bottom:17%;right:9px}
+ .pan-hint{position:absolute;top:calc(max(60px,env(safe-area-inset-top) + 52px));left:50%;transform:translateX(-50%);padding:4px 9px;border-radius:100px;background:#f7e0c5c2;white-space:nowrap;color:#593a27;margin:0;font-size:.68rem}
+ .phone-city .city-actions{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:10px;right:10px;margin:0;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:9px;pointer-events:none}
+ .phone-city .city-actions button{pointer-events:auto;box-shadow:0 3px 0 #97624175,0 6px 14px #59351e39;font-weight:750;padding:10px 16px}
+ @media(max-height:420px){.mobile-studios a:nth-child(1),.mobile-studios a:nth-child(2){top:28%}.mobile-studios a:nth-child(3),.mobile-studios a:nth-child(4){bottom:24%}.pan-hint{display:none}}
+}
