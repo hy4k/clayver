@@ -7,7 +7,9 @@ const config={
  costudy:{name:'CoStudy',repo:'hy4k/costudy',repo_url:'https://github.com/hy4k/costudy',extra_repo:'hy4k/costudy-api',live_url:'https://costudy.in/',play_url:'https://play.google.com/store/apps/details?id=in.costudy.app',play_package:'in.costudy.app'},
  fets:{name:'FETS.Live',repo:'hy4k/FETS.LIVE-v7.0',repo_url:'https://github.com/hy4k/FETS.LIVE-v7.0',live_url:'https://fets.live/'},
  invigilia:{name:'Invigilia',repo:'hy4k/invigilia',repo_url:'https://github.com/hy4k/invigilia',live_url:'https://invigilia.com/'},
- wonderloop:{name:'Wonderloop',repo:'',live_url:''}
+ wonderloop:{name:'Wonderloop',repo:'',live_url:''},
+ 'costudy-web':{name:'CoStudy.in',repo:'hy4k/costudy',repo_url:'https://github.com/hy4k/costudy',extra_repo:'hy4k/costudy-api',live_url:'https://costudy.in/'},
+ 'fets-web':{name:'FETS.in',repo:'hy4k/fets.in-v4.0',repo_url:'https://github.com/hy4k/fets.in-v4.0',live_url:'https://fets.in/'}
 }[studio];if(!config)return;
 const keys={register:studio+'.register',notes:studio+'.notes'};
 const groups=[

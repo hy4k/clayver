@@ -121,3 +121,22 @@
  .phone-front{padding-block:6px;min-height:55px}
  #compact-latest{-webkit-line-clamp:2}
 }
+
+/* Website gates: matching small sculpted nameplates without competing with the existing studios. */
+.web-portal{display:flex;align-items:center;gap:.6em;text-decoration:none;min-height:44px;border-radius:15px;color:#593729;padding:.64em .8em;background:linear-gradient(150deg,#fdf0da,#e8b995);border:1px solid #ffe8ce;box-shadow:inset 0 1px 2px #fff8e7,0 3px 0 #9c684980,0 7px 13px #6b422c35;line-height:1.16;transition:transform .15s ease}
+.web-portal:hover{transform:translateY(-2px)}.web-portal:focus-visible{outline:3px solid #593212;outline-offset:4px}
+.web-portal strong,.web-portal small{display:block;white-space:nowrap}.web-portal strong{font:700 1.2em/1.1 Georgia,serif;letter-spacing:-.04em}.web-portal small{font-size:.62em;text-transform:uppercase;font-weight:750;letter-spacing:.04em;margin-top:3px}
+.web-mark{flex:0 0 auto;width:1.9em;height:1.65em;border:1px solid #fff2dd;border-radius:.37em;background:linear-gradient(145deg,#9aa990,#607a61);box-shadow:inset 0 1px 2px #fbf6d9,0 2px 0 #74583f6b;position:relative;display:grid;place-items:center}
+.web-mark:before{content:"";position:absolute;left:.23em;right:.23em;top:.29em;height:.2em;border-radius:1em;background:#f6dfb9}.web-mark i,.web-mark b{position:absolute;background:#f9e3be;border-radius:.10em;height:.48em;top:.65em}.web-mark i{left:.24em;width:.47em}.web-mark b{left:.87em;width:.72em;height:.13em;box-shadow:0 .2em #f9e3be,0 .4em #f9e3be}
+.web-fets .web-mark{background:linear-gradient(145deg,#879aa6,#4b6471)}
+.desktop-websites .web-portal{position:absolute;z-index:3;font-size:clamp(.86rem,1.43cqw,1.3rem)}
+.desktop-websites .web-study{left:3.8%;top:17.6%}.desktop-websites .web-fets{right:8.3%;top:65.1%}
+.mobile-websites{display:none}
+@media(max-width:900px) and (orientation:portrait){
+ .desktop-websites{display:none}
+ .mobile-websites{position:absolute;left:3%;bottom:max(4.4%,calc(env(safe-area-inset-bottom) + 7px));width:61%;display:grid;grid-template-columns:1fr 1fr;gap:6px;z-index:4}
+ .mobile-websites .web-portal{justify-content:center;min-width:0;min-height:49px;padding:6px 3px;gap:3px;font-size:clamp(.66rem,2.9cqw,.94rem);border-radius:12px}
+ .mobile-websites .web-mark{width:1.65em}
+ .mobile-websites .web-portal small{font-size:.58em;letter-spacing:0}
+}
+@media(max-width:340px) and (orientation:portrait){.mobile-websites{width:62%;gap:4px}.mobile-websites .web-mark{display:none}}
