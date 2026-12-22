@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Clayver is a little clay city for your next big idea."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2d9bd"><title>Clayver | Give your ideas shape</title><link rel="stylesheet" href="clayver.css?v=soft-clay-preview"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Clayver is a little clay city for your next big idea."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f2d9bd"><title>Clayver | Give your ideas shape</title><link rel="stylesheet" href="clayver.css?v=full-city-mobile-1"></head>
 <body>
 <main>
  <h1 class="sr">Clayver: give your ideas shape</h1>
+ <div class="city-viewport" id="city-viewport" aria-label="Explore the clay city">
  <section class="scene" aria-label="Clayver's clay city">
  <img width="1672" height="941" fetchpriority="high" src="clayver-city.png" alt="A glowing clay city with a Front Page plaza, CoStudy and FETS.Live studios, and an Archive.">
  <div hidden class="headline" id="headline"><span class="sr">Latest idea: </span><span id="headline-text"></span></div>
@@ -16,15 +17,17 @@
  <a class="wonderloop-pin" href="wonderloop/index.html"><span class="seed-mark" aria-hidden="true">✦</span><span><strong>Wonderloop</strong><small>Parked idea</small></span></a>
  <button class="hot capture" data-open="capture" aria-label="Capture idea"></button>
  </section>
-<section class="phone-city" aria-label="Clayver city">
- <img class="city-portrait" src="clayver-mobile.webp" width="910" height="1728" alt="" fetchpriority="high">
+</div>
+<section class="phone-city" aria-label="Mobile city controls">
  <header class="city-toolbar"><span class="phone-wordmark">Clayver<span>.</span></span><div><button type="button" data-open="search">Search</button><button type="button" data-open="archive">Archive</button></div></header>
- <a class="building building-study" href="costudy/index.html"><strong>CoStudy</strong></a>
- <a class="building building-fets" href="fets-live/index.html"><strong>FETS.Live</strong></a>
- <div class="phone-front"><span id="edition-label">Front Page</span><p id="compact-latest"></p></div>
- <a class="building building-invigilia" href="invigilia/index.html"><strong>Invigilia</strong></a>
- <a class="building building-wonder" href="wonderloop/index.html"><strong>Wonderloop</strong></a>
- <div class="city-actions"><button class="clay-capture" type="button" data-open="capture">＋ Capture idea</button><button type="button" data-open="jam">Let’s jam</button></div>
+ <div hidden class="phone-front"><span id="edition-label">Front Page</span><p id="compact-latest"></p></div>
+ <div class="mobile-dock">
+  <p class="pan-hint" aria-hidden="true">‹ &nbsp; Swipe to explore the city &nbsp; ›</p>
+  <nav class="mobile-studios" aria-label="Idea studios">
+   <a href="costudy/index.html">CoStudy</a><a href="fets-live/index.html">FETS.Live</a><a href="invigilia/index.html">Invigilia</a><a href="wonderloop/index.html">Wonderloop</a>
+  </nav>
+  <div class="city-actions"><button class="clay-capture" type="button" data-open="capture">＋ Capture idea</button><button type="button" data-open="jam">Let’s jam</button></div>
+ </div>
 </section>
  <p class="sr" id="announce" role="status"></p>
 </main>
@@ -34,4 +37,4 @@
  <div id="dialog-body"></div>
  </section>
 </dialog>
-<script src="clayver.js?v=studios-preview" defer></script></body></html>
+<script src="clayver.js?v=full-city-mobile-1" defer></script></body></html>
