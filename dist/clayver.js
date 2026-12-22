@@ -1,11 +1,12 @@
 'use strict';
+(async()=>{await ClayverVault.ready;
 const key='clayver.ideas.v1';
 const example='What if every idea had someone to build it with?';
 const by=id=>document.getElementById(id);
 const dialog=by('drawer'), body=by('dialog-body'), title=by('dialog-title');
 let ideas=[], returnTo=null;
-function readIdeas(){const stored=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(stored))throw new Error('Invalid idea storage');return stored.filter(x=>x && typeof x.text==='string');}
-try{ideas=readIdeas();}catch{}
+async function refreshIdeas(){const r=await ClayverVault.get('ideas');ideas=Array.isArray(r.value)?r.value:[];}
+try{await refreshIdeas();}catch{by('announce').textContent='Could not load your ideas. Check your connection.';}
 const node=(tag,value)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;return el;};
 const paragraph=t=>body.append(node('p',t));
 const notice=t=>{const p=node('small',t);body.append(p);};
@@ -43,11 +44,10 @@ function open(which){
   const submit=node('button','Save to Front Page');submit.type='submit';submit.className='primary';
   const err=node('p');err.setAttribute('role','alert');
   f.append(label,field,submit,err);body.append(f);
-  notice('Saved in this browser only. This prototype does not sync or back up your ideas.');
+  notice('Saved securely in Supabase and available on your other devices.');
   f.addEventListener('submit',e=>{
    e.preventDefault();const text=field.value.trim();if(!text){err.textContent='Write a thought first.';field.focus();return;}
-   const save=()=>{const next=[{text,createdAt:new Date().toISOString()},...readIdeas()];localStorage.setItem(key,JSON.stringify(next));return next;};
-   const run=async()=>{submit.disabled=true;try{ideas=await (navigator.locks?navigator.locks.request(key,save):save());renderLatest(true);dialog.close();by('announce').textContent='Idea saved to the Front Page.';}catch{err.textContent='This browser could not save your idea. Copy it before closing.';}finally{submit.disabled=false;}};run();
+   const run=async()=>{submit.disabled=true;try{const item={id:ClayverVault.id(),text,createdAt:new Date().toISOString()};ideas=await ClayverVault.mutate('ideas',old=>[item,...(Array.isArray(old)?old:[])]);renderLatest(true);dialog.close();by('announce').textContent='Idea saved to Supabase.';}catch{err.textContent='Could not save to Supabase. Your draft is still here; try again.';}finally{submit.disabled=false;}};run();
   });
   focusTarget=field;
  }else if(which==='archive' || which==='search'){
@@ -58,7 +58,7 @@ function open(which){
    field.addEventListener('input',()=>list(field.value.trim(),result,true));
   }
   body.append(result);list('',result,which==='search');
-  notice('This browser only.');
+  notice('Synced from Supabase.');
  }else if(which==='jam'){
   body.append(node('blockquote',ideas[0]?.text||example));
   paragraph('What is the smallest thing you could try to find out if this idea is worth building?');
@@ -75,5 +75,7 @@ function open(which){
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
 by('close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>returnTo?.focus());
-window.addEventListener('storage',e=>{if(e.key===key){try{ideas=readIdeas();renderLatest();}catch{}}});
+window.addEventListener('focus',async()=>{try{await refreshIdeas();renderLatest();}catch{}});
 renderLatest();
+
+})();
