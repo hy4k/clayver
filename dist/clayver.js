@@ -50,7 +50,7 @@ function open(which){
    e.preventDefault();const text=field.value.trim();if(!text){err.textContent='Write a thought first.';field.focus();return;}
    const next=[{text,createdAt:new Date().toISOString()},...ideas];
    try{localStorage.setItem(key,JSON.stringify(next));}catch{err.textContent='This browser could not save your idea. Copy it before closing.';return;}
-   ideas=next;renderLatest(true);dialog.close();by('announce').textContent='Idea saved to the Front Page.';
+   ideas=next;renderLatest(true);dialog.close();centreMobileCity();by('announce').textContent='Idea saved to the Front Page.';
   });
   focusTarget=field;
  }else if(which==='archive' || which==='search'){
@@ -86,4 +86,4 @@ const phoneLayout=window.matchMedia('(max-width:760px), (max-width:900px) and (o
 function centreMobileCity(){
  if(phoneLayout.matches && cityViewport) cityViewport.scrollLeft=(cityViewport.scrollWidth-cityViewport.clientWidth)/2;
 }
-if(cityViewport){requestAnimationFrame(centreMobileCity);phoneLayout.addEventListener('change',()=>requestAnimationFrame(centreMobileCity));}
+if(cityViewport){requestAnimationFrame(centreMobileCity);window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(centreMobileCity)),{once:true});phoneLayout.addEventListener('change',()=>requestAnimationFrame(centreMobileCity));}
