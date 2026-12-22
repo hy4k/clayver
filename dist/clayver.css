@@ -89,9 +89,9 @@
  .building-fets,.building-wonder{left:51%;width:48%}
  .building-invigilia,.building-wonder{top:59%;height:20.5%;padding-bottom:3.5%}
  .building strong{display:block;min-width:70%;font:700 clamp(.95rem,4.9cqw,2.6rem)/1.06 Georgia,serif;color:#4e2a17;text-shadow:0 1px #ffe9cc;letter-spacing:-.035em;text-align:center}
- .phone-front{left:28.8%;width:41%;top:36.9%;height:13.8%;padding:0 2%;gap:5px;transform:rotate(-1deg);overflow:visible}
+ .phone-front{left:28.8%;width:41%;top:36.5%;height:14.7%;padding:0 1%;gap:3px;transform:rotate(-1deg);overflow:visible}
  .phone-front>span{font-size:clamp(.6rem,2.8cqw,1.1rem);letter-spacing:.12em;color:#663c25;font-weight:800}
- #compact-latest{font:700 clamp(.88rem,4.05cqw,2.2rem)/1.05 Georgia,serif;color:#4a2714;-webkit-line-clamp:3;overflow-wrap:anywhere;max-width:100%}
+ #compact-latest{font:700 clamp(.78rem,3.65cqw,2.1rem)/1.05 Georgia,serif;color:#4a2714;-webkit-line-clamp:4;overflow-wrap:anywhere;max-width:100%}
  .phone-city .plaza-jam{background:linear-gradient(#bd754d,#a45c37);color:#fff2dc;border-color:#e5b18a;font:italic 700 clamp(.78rem,3.65cqw,1.1rem)/1.1 Georgia,serif;min-height:36px;padding:6px 14px;white-space:nowrap;box-shadow:inset 0 1px 2px #ffe5c6,0 3px 0 #77452d70}
  .city-actions{left:auto;right:max(14px,4%);bottom:max(5.1%,calc(env(safe-area-inset-bottom) + 8px));width:auto;justify-content:flex-end}
  .city-actions .clay-capture{background:linear-gradient(155deg,#f6d5af,#dbad85);color:#482818;border-color:#fff0d5;font-weight:800;padding-inline:20px;min-height:48px;box-shadow:inset 0 2px 2px #fff3db,0 4px 0 #9b684f,0 8px 16px #72412c60}
