@@ -79,3 +79,11 @@ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',(
 by('close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>returnTo?.focus());
 renderLatest();
+
+// Centre the original Front Page plaza on phones; the city remains swipeable.
+const cityViewport=by('city-viewport');
+const phoneLayout=window.matchMedia('(max-width:760px), (max-width:900px) and (orientation:portrait)');
+function centreMobileCity(){
+ if(phoneLayout.matches && cityViewport) cityViewport.scrollLeft=(cityViewport.scrollWidth-cityViewport.clientWidth)/2;
+}
+if(cityViewport){requestAnimationFrame(centreMobileCity);phoneLayout.addEventListener('change',()=>requestAnimationFrame(centreMobileCity));}
