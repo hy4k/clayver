@@ -106,3 +106,18 @@
  .clay-capture span{padding:7px 9px;background:linear-gradient(155deg,#f9ddbc,#e3b893);border:1px solid #fff0d5;border-radius:100px;box-shadow:0 2px 0 #9c684985,0 3px 8px #6b422c35;font-weight:800;white-space:nowrap}
 }
 @media(max-width:350px) and (orientation:portrait){.phone-city .city-toolbar button{padding:6px 9px}.phone-front{left:5%;width:90%}}
+
+/* A clearer pocket-sized Front Page, above the city without extra controls. */
+@media(max-width:900px) and (orientation:portrait){
+ .city-toolbar{top:calc(env(safe-area-inset-top) + 8px);inset-inline:4.5%;z-index:5}
+ .phone-wordmark{font-size:clamp(1.45rem,7.5cqw,2.65rem);line-height:1.05}
+ .phone-front{z-index:4;left:4.5%;width:91%;top:calc(env(safe-area-inset-top) + clamp(42px,10.9cqw,55px));padding:8px 10px 9px 12px;min-height:62px;max-height:none;gap:9px;border-radius:17px;overflow:visible}
+ .latest-copy{min-width:0}
+ .latest-copy>span{font-size:clamp(.62rem,2.65cqw,.9rem);letter-spacing:.12em;margin-bottom:4px;line-height:1.2}
+ #compact-latest{font:700 clamp(.88rem,3.8cqw,1.25rem)/1.2 Georgia,serif;-webkit-line-clamp:3;overflow:hidden}
+ .phone-city .plaza-jam{min-width:53px;min-height:44px}
+}
+@media(max-width:900px) and (orientation:portrait) and (max-height:670px){
+ .phone-front{padding-block:6px;min-height:55px}
+ #compact-latest{-webkit-line-clamp:2}
+}
