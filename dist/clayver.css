@@ -74,3 +74,35 @@
 
 /* Keep the screen-reader status from adding a pixel of page scroll. */
 #announce{position:fixed;top:0;left:0}
+
+/* Mobile-first clay streetscape; all overlays remain live HTML controls. */
+@media(max-width:900px) and (orientation:portrait){
+ html,body{width:100%;height:100%;padding:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#d9b19d}
+ main{position:relative;width:100%;height:100dvh;padding:0;margin:0;overflow:hidden}
+ .phone-city{height:100dvh;min-height:0;width:100%;overflow:hidden;isolation:isolate}
+ .city-portrait{object-fit:fill;filter:none}
+ .phone-city::before{display:none}
+ .city-toolbar{inset-inline:4.3%;top:max(13px,calc(env(safe-area-inset-top) + 5px))}
+ .phone-wordmark{font:700 clamp(1.65rem,8.3cqw,3.1rem)/1 Georgia,serif;color:#472b1d;letter-spacing:-.06em;text-shadow:0 1px 1px #fff2dc}
+ .phone-city button{background:linear-gradient(160deg,#ffedd2,#edc9a7);border:1px solid #ffeed6;color:#4d2c1b;box-shadow:inset 0 1px 2px #fff9ed,0 2px 0 #a26a465e,0 4px 9px #633b252b;font-size:clamp(.72rem,3.3cqw,1.1rem);font-weight:700}
+ .phone-city .city-toolbar button{min-height:40px;padding:6px 12px}
+ .phone-front{left:7%;top:max(8.6%,calc(env(safe-area-inset-top) + 57px));width:86%;height:auto;min-height:50px;max-height:66px;padding:6px 8px 6px 13px;border:1px solid #fff2dc;border-radius:18px;background:linear-gradient(150deg,#fff1dcf5,#edcdacee);box-shadow:inset 0 1px 2px #fff7e6,0 3px 0 #be8d686b,0 6px 12px #68432b30;display:flex;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;gap:9px;color:#4e2d1e;overflow:hidden}
+ .latest-copy{flex:1;min-width:0}
+ .latest-copy>span{display:block;font:800 clamp(.56rem,2.5cqw,.86rem)/1.25 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#885b3b;margin-bottom:2px}
+ #compact-latest{font:700 clamp(.77rem,3.55cqw,1.3rem)/1.08 Georgia,serif;color:#4e2b1a;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .phone-city .plaza-jam{flex:0 0 auto;min-width:49px;min-height:40px;padding:6px 11px;font:700 clamp(.7rem,3cqw,.95rem)/1 system-ui;white-space:nowrap;background:linear-gradient(#c48f69,#ac714c);color:#fff7e9;border-color:#f7d6b6}
+ /* Hit areas are laid on the four sculpted buildings along the S-shaped path. */
+ .building{left:3%;width:56%;top:12%;height:22%;padding:0 1% 2.2%;border-radius:24% 24% 15% 15%;align-items:flex-end}
+ .building-fets{left:49%;width:49%;top:26%;height:23%;padding-bottom:2.3%}
+ .building-invigilia{left:3%;width:47%;top:40.5%;height:24.5%;padding-bottom:2.9%}
+ .building-wonder{left:31%;width:66%;top:55%;height:28.5%;padding-bottom:2.5%}
+ .building strong{display:inline-block;min-width:67%;padding:5px 8px;border:1px solid #ffe8cb;border-radius:10px;background:linear-gradient(155deg,#f6d7bce8,#e4b996e8);box-shadow:inset 0 1px 2px #fff0db,0 2px 0 #9c684985,0 4px 7px #6b422c24;color:#4c2b1b;font:700 clamp(.98rem,4.6cqw,2.3rem)/1.04 Georgia,serif;text-shadow:0 1px #fff1d8}
+ .building-study strong{transform:rotate(-2deg)}
+ .building-fets strong{transform:rotate(1deg)}
+ .building-invigilia strong{transform:rotate(-2deg)}
+ .building-wonder strong{transform:rotate(-1deg)}
+ .city-actions{left:auto;right:2.8%;bottom:max(3.4%,env(safe-area-inset-bottom));width:34%;height:12%;justify-content:center}
+ .phone-city .city-actions .clay-capture{display:flex;width:100%;height:100%;align-items:flex-end;justify-content:center;background:transparent;border:0;box-shadow:none;padding:0 3px 4%;color:#4e2d1e}
+ .clay-capture span{padding:7px 9px;background:linear-gradient(155deg,#f9ddbc,#e3b893);border:1px solid #fff0d5;border-radius:100px;box-shadow:0 2px 0 #9c684985,0 3px 8px #6b422c35;font-weight:800;white-space:nowrap}
+}
+@media(max-width:350px) and (orientation:portrait){.phone-city .city-toolbar button{padding:6px 9px}.phone-front{left:5%;width:90%}}
