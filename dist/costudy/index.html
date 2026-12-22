@@ -5,9 +5,9 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#231b17">
 <meta name="description" content="The CoStudy studio inside Clayver.">
 <title>CoStudy Studio · Clayver</title>
-<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="../project-desk.css"><script defer src="../project-desk.js"></script>
 </head>
-<body>
+<body data-project="costudy">
 <a class="skip" href="#content">Skip to studio</a>
 <header class="top wrap">
  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>Clayver<span class="brand-period">.</span></span></a>
@@ -23,65 +23,14 @@
    <h1 id="title">CoStudy<span>.</span></h1>
    <p class="manifesto">The next step<br>after a mock.</p>
    <p class="hero-description">A study space for CMA US learners to practise, understand where they went wrong, and know what to study next.</p>
-   <a class="button hot-cta" href="#next">Pick up the work</a>
+   <a class="button hot-cta" href="#project-desk">Pick up the work</a>
   </div>
   <p class="hero-caption" aria-hidden="true"><span></span> A room for the next good question</p>
  </section>
- <nav class="room-nav" aria-label="Studio sections"><a href="#overview">01 <span>Overview</span></a><a href="#work-log">02 <span>Work log</span></a><a href="#resident">03 <span>Resident</span></a></nav>
-
- <section id="overview" class="overview" aria-labelledby="overview-title">
-   <div class="section-head"><div><p class="eyebrow">01 / THE PROJECT AT A GLANCE</p><h2 id="overview-title">Where it stands.</h2></div><p>Public releases and what’s next,<br class="wide-only"> without guessing what shipped.</p></div>
-   <div class="overview-grid">
-    <article class="clay overview-card"><span class="tile-icon moss" aria-hidden="true">◉</span><p class="eyebrow">PUBLIC WEB</p><h3>Live website</h3><p>The public web experience is reachable.</p><a href="https://costudy.in/">Open CoStudy <span aria-hidden="true">↗</span></a></article>
-    <article class="clay overview-card"><span class="tile-icon saffron" aria-hidden="true">▤</span><p class="eyebrow">ANDROID</p><h3>Play Store listing</h3><p>The Android listing is public. Web and Android releases are tracked separately.</p><a href="https://play.google.com/store/apps/details?id=in.costudy.app">View listing <span aria-hidden="true">↗</span></a></article>
-    <article class="clay overview-card"><span class="tile-icon rose" aria-hidden="true">⌘</span><p class="eyebrow">SOURCE & DEVELOPMENT</p><h3>GitHub</h3><p>Web and API repositories are separate. The live build is not inferred from a commit.</p><a href="#sources">See repos <span aria-hidden="true">↓</span></a></article>
-   </div>
- </section>
-
- <section id="work-log" class="work" aria-labelledby="work-title">
-  <div class="section-head"><div><p class="eyebrow">02 / THE WORKBENCH</p><h2 id="work-title">Pick up where you left off.</h2></div><p>Your workspace, the code,<br class="wide-only"> and what actually went live.</p></div>
-  <div class="work-grid">
-   <article id="next" class="clay next">
-    <p class="eyebrow"><span class="dot"></span> SUGGESTED NEXT MOVE</p><h3>Try one mock, with one learner.</h3>
-    <p>Find out whether the result alone tells them what to study next, without anyone stepping in to explain it.</p>
-    <div class="checkpoint"><span aria-hidden="true">↳</span><div><strong>What would count as a win?</strong><p>They can name their next study step in their own words.</p></div></div>
-    <a class="button ink-cta" href="#handoff">Write a local handoff</a>
-   </article>
-   <article id="sources" class="clay sources">
-    <p class="eyebrow">WHERE THINGS LIVE</p><h3>Project links</h3>
-    <a href="https://github.com/hy4k/costudy"><span><b>Web repository</b><small>hy4k/costudy</small></span><span aria-hidden="true">↗</span></a>
-    <a href="https://github.com/hy4k/costudy-api"><span><b>API repository</b><small>hy4k/costudy-api</small></span><span aria-hidden="true">↗</span></a>
-    <div class="source-note"><b>Active workspace & branch</b><small id="current-workspace">Not set. Add them in your handoff below.</small></div>
-   </article>
-  </div>
-  <section class="clay handoff" id="handoff" aria-labelledby="handoff-title">
-   <div class="handoff-head"><div><p class="eyebrow">YOUR BROWSER-LOCAL WORK LOG</p><h3 id="handoff-title">The handoff.</h3></div><button class="button ink-cta" type="button" id="new-log">+ Log a handoff</button></div>
-   <ol id="log-list" class="log-list"></ol>
-   <p id="log-empty" class="log-empty">Nothing logged yet. Leave yourself the exact thread, branch or next action you’ll want tomorrow.</p>
-   <p class="privacy">Saved only in this browser. Not synced. Avoid putting secrets here, especially on shared devices.</p>
-   <p class="sr" id="live-status" role="status"></p>
-  </section>
- </section>
-
- <section id="resident" class="resident" aria-labelledby="resident-title">
-  <div class="resident-symbol" aria-hidden="true">✦</div>
-  <div><p class="eyebrow light">03 / THE RESIDENT'S NOTE <span class="quiet-tag">PREVIEW</span></p><h2 id="resident-title">“What would a learner do next if you weren’t there to explain the score?”</h2><p>A prompt to think with. No AI is connected in this studio yet.</p></div>
-  <button id="keep-question" type="button" class="button">Keep this question <span aria-hidden="true">＋</span></button>
- </section>
+ <section id="project-desk" class="project-desk" aria-label="Project desk"></section>
 </main>
 <footer class="wrap"><a href="../index.html">← Back to the city</a><span>CLAYVER / STUDIO 01</span></footer>
 
-<dialog id="log-dialog" aria-labelledby="log-title">
- <form id="log-form">
-  <div class="dialog-head"><div><p class="eyebrow">THE WORKBENCH</p><h2 id="log-title">Log a handoff.</h2></div><button id="close-log" type="button" class="icon-button" aria-label="Close handoff">×</button></div>
-  <p class="form-help">Only the progress you record is shown. A commit doesn’t mean the work is live.</p>
-  <label>What happened or what’s next?<textarea name="note" required rows="4" maxlength="700" placeholder="Start with the thing you want to remember."></textarea></label>
-  <div class="form-grid"><label>Progress<select name="stage"><option>Discussed</option><option>Changed</option><option>Merged</option><option>Live</option></select></label><label>Workspace<select name="workspace"><option>Not set</option><option>ChatGPT</option><option>Codex</option><option>GitHub</option><option>Local computer</option><option>Cloud / hosting</option><option>Other</option></select></label></div>
-  <label>Branch or PR <span>(optional)</span><input name="branch" maxlength="110" placeholder="e.g. main or PR #14"></label>
-  <label>Resume link <span>(optional)</span><input name="link" type="url" maxlength="500" placeholder="https://…"></label>
-  <p class="form-error" id="form-error" role="alert"></p>
-  <div class="form-actions"><button class="button ink-cta" type="submit">Save handoff</button><button class="button cancel" type="button" id="cancel-log">Cancel</button></div>
- </form>
-</dialog>
+
 </body>
 </html>

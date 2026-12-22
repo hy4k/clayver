@@ -4,10 +4,8 @@ const example='What if every idea had someone to build it with?';
 const by=id=>document.getElementById(id);
 const dialog=by('drawer'), body=by('dialog-body'), title=by('dialog-title');
 let ideas=[], returnTo=null;
-try {
- const stored=JSON.parse(localStorage.getItem(key)||'[]');
- if(Array.isArray(stored)) ideas=stored.filter(x=>x && typeof x.text==='string');
-} catch {}
+function readIdeas(){const stored=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(stored))throw new Error('Invalid idea storage');return stored.filter(x=>x && typeof x.text==='string');}
+try{ideas=readIdeas();}catch{}
 const node=(tag,value)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;return el;};
 const paragraph=t=>body.append(node('p',t));
 const notice=t=>{const p=node('small',t);body.append(p);};
@@ -48,9 +46,8 @@ function open(which){
   notice('Saved in this browser only. This prototype does not sync or back up your ideas.');
   f.addEventListener('submit',e=>{
    e.preventDefault();const text=field.value.trim();if(!text){err.textContent='Write a thought first.';field.focus();return;}
-   const next=[{text,createdAt:new Date().toISOString()},...ideas];
-   try{localStorage.setItem(key,JSON.stringify(next));}catch{err.textContent='This browser could not save your idea. Copy it before closing.';return;}
-   ideas=next;renderLatest(true);dialog.close();by('announce').textContent='Idea saved to the Front Page.';
+   const save=()=>{const next=[{text,createdAt:new Date().toISOString()},...readIdeas()];localStorage.setItem(key,JSON.stringify(next));return next;};
+   const run=async()=>{submit.disabled=true;try{ideas=await (navigator.locks?navigator.locks.request(key,save):save());renderLatest(true);dialog.close();by('announce').textContent='Idea saved to the Front Page.';}catch{err.textContent='This browser could not save your idea. Copy it before closing.';}finally{submit.disabled=false;}};run();
   });
   focusTarget=field;
  }else if(which==='archive' || which==='search'){
@@ -78,4 +75,5 @@ function open(which){
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
 by('close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>returnTo?.focus());
+window.addEventListener('storage',e=>{if(e.key===key){try{ideas=readIdeas();renderLatest();}catch{}}});
 renderLatest();
