@@ -143,10 +143,36 @@
 
 /* Match the original artwork palette in dark OS themes; do not color-filter the clay. */
 html,body,.scene,.phone-city{color-scheme:only light}
-.desktop-art>img,.city-portrait{filter:none!important;opacity:1;image-rendering:auto}
+.desktop-art>img,.city-portrait{opacity:1;image-rendering:auto;filter:saturate(1.34) contrast(1.085) brightness(1.035)!important}
 .mobile-art{display:block}
 @media(max-width:900px) and (orientation:portrait){
  .phone-wordmark,.building strong,.clay-capture span,.latest-copy,#compact-latest,.web-portal{color-scheme:only light}
  .phone-front{background:linear-gradient(150deg,#fff1dc,#f1d1b1);border-color:#fff2dc;color:#4e2d1e}
  .building strong{background:linear-gradient(155deg,#f8ddc1,#edc4a1);border-color:#ffe8cb;color:#4c2b1b}
 }
+
+/* Living city: vibrant clay tones, traveling gold light and gently drifting leaves.
+   Decorative layers are isolated behind the interactive controls. */
+.scene{overflow:hidden}
+.city-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:0}
+.city-light{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.city-light path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 92;stroke-dashoffset:100;animation:gold-current var(--flow-speed,7s) linear infinite;animation-delay:var(--flow-delay,0s)}
+.city-light .light-halo{stroke:#ffb734;stroke-width:18;opacity:.63;filter:blur(4px)}
+.city-light .light-core{stroke:#fff5ad;stroke-width:5;opacity:.95;filter:drop-shadow(0 0 6px #ffaf25)}
+.city-light .light-tail{stroke:#fffce3;stroke-width:2.3;stroke-dasharray:3 97;opacity:.95;animation-delay:calc(var(--flow-delay,0s) - .14s)}
+@keyframes gold-current{to{stroke-dashoffset:0}}
+.city-leaves{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.drifting-leaf{position:absolute;left:var(--leaf-x);top:var(--leaf-y);width:calc(var(--leaf-size) * 1.45);height:calc(var(--leaf-size) * .83);border-radius:90% 0 90% 0;background:linear-gradient(142deg,#b6a34c 7%,#8f8c36 43%,#5c6830 78%,#a58c42 100%);box-shadow:inset 0 1px 1px #fcdfa8;filter:drop-shadow(1px 3px 2px #613c234f);transform-origin:45% 50%;opacity:0;animation:leaf-breeze var(--leaf-duration) cubic-bezier(.36,.15,.61,.87) infinite;animation-delay:var(--leaf-delay);will-change:transform,opacity}
+.drifting-leaf::after{content:"";display:block;width:70%;height:1px;position:absolute;top:47%;left:17%;transform:rotate(-19deg);background:linear-gradient(90deg,#e5ce80aa,#eee4b966,transparent)}
+.drifting-leaf:nth-child(3n){background:linear-gradient(145deg,#dab55a,#b67a36 60%,#82622e)}
+.drifting-leaf:nth-child(2n){background:linear-gradient(145deg,#c0b45d,#7d903a 55%,#596c31)}
+@keyframes leaf-breeze{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--leaf-rot)) scale(.72)}12%{opacity:.82}31%{transform:translate3d(calc(var(--leaf-dx)*.34),calc(var(--leaf-dy)*.22),0) rotate(calc(var(--leaf-rot) + 125deg)) rotateY(26deg) scale(.98)}60%{opacity:.92;transform:translate3d(calc(var(--leaf-dx)*.68),calc(var(--leaf-dy)*.62),0) rotate(calc(var(--leaf-rot) + 238deg)) rotateY(64deg) scale(.82)}90%{opacity:.63}100%{opacity:0;transform:translate3d(var(--leaf-dx),var(--leaf-dy),0) rotate(calc(var(--leaf-rot) + 340deg)) scale(.53)}}
+@media(max-width:900px) and (orientation:portrait){
+ .city-portrait{filter:saturate(1.40) contrast(1.085) brightness(1.045)!important}
+ .phone-city .city-atmosphere{z-index:-1}
+ .phone-city .drifting-leaf{width:var(--leaf-size);height:calc(var(--leaf-size) * .57)}
+ .phone-city .city-light .light-halo{stroke-width:16;filter:blur(3px)}
+ .phone-city .city-light .light-core{stroke-width:5.5}
+ .phone-city .city-light .light-tail{stroke-width:2.8}
+}
+@media(prefers-reduced-motion:reduce){.city-light path,.drifting-leaf{animation:none!important}.city-light,.city-leaves{display:none}}
