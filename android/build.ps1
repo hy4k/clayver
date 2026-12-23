@@ -30,10 +30,10 @@ if(!(Test-Path $keystore)){
     $env:CLAYVER_SIGN_PASS=[Net.NetworkCredential]::new('', $sec).Password
 }
 try{
-    & "$b\apksigner.bat" sign --ks $keystore --ks-key-alias clayver --ks-pass env:CLAYVER_SIGN_PASS --key-pass env:CLAYVER_SIGN_PASS --out "$w\build\Clayver-1.0.0-test.apk" "$w\build\aligned.apk"; Check "APK signature"
+    & "$b\apksigner.bat" sign --ks $keystore --ks-key-alias clayver --ks-pass env:CLAYVER_SIGN_PASS --key-pass env:CLAYVER_SIGN_PASS --out "$w\build\Clayver-1.0.1-test.apk" "$w\build\aligned.apk"; Check "APK signature"
 }finally{Remove-Item Env:CLAYVER_SIGN_PASS -ErrorAction SilentlyContinue}
-& "$b\apksigner.bat" verify --verbose --print-certs "$w\build\Clayver-1.0.0-test.apk"; Check "Signature verification"
-& "$b\zipalign.exe" -c -p 4 "$w\build\Clayver-1.0.0-test.apk"; Check "Alignment verification"
-& "$b\aapt.exe" dump badging "$w\build\Clayver-1.0.0-test.apk"; Check "Manifest verification"
-Get-Item "$w\build\Clayver-1.0.0-test.apk" | Select-Object FullName,Length
-Get-FileHash "$w\build\Clayver-1.0.0-test.apk" -Algorithm SHA256
+& "$b\apksigner.bat" verify --verbose --print-certs "$w\build\Clayver-1.0.1-test.apk"; Check "Signature verification"
+& "$b\zipalign.exe" -c -p 4 "$w\build\Clayver-1.0.1-test.apk"; Check "Alignment verification"
+& "$b\aapt.exe" dump badging "$w\build\Clayver-1.0.1-test.apk"; Check "Manifest verification"
+Get-Item "$w\build\Clayver-1.0.1-test.apk" | Select-Object FullName,Length
+Get-FileHash "$w\build\Clayver-1.0.1-test.apk" -Algorithm SHA256

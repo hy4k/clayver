@@ -1,6 +1,7 @@
 package in.clayver.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -10,7 +11,9 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.CookieManager;
+import android.webkit.ServiceWorkerController;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -24,6 +27,7 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.Collections;
 
 public class MainActivity extends Activity {
     private static final String HOME = "https://clayver.in/";
@@ -37,9 +41,27 @@ public class MainActivity extends Activity {
         WebView.setWebContentsDebuggingEnabled(false);
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(CLAY);
+        if (Build.VERSION.SDK_INT >= 29) {
+            root.setForceDarkAllowed(false);
+            getWindow().setStatusBarContrastEnforced(false);
+            getWindow().setNavigationBarContrastEnforced(false);
+        }
+        getWindow().setStatusBarColor(CLAY);
+        getWindow().setNavigationBarColor(CLAY);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        }
         setContentView(root);
 
         if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                controller.setSystemBarsAppearance(light, light);
+            }
             root.setOnApplyWindowInsetsListener((v, insets) -> {
                 Insets safe = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 v.setPadding(safe.left, safe.top, safe.right, safe.bottom);
@@ -51,6 +73,7 @@ public class MainActivity extends Activity {
         }
         web = new WebView(this);
         web.setBackgroundColor(CLAY);
+        if (Build.VERSION.SDK_INT >= 29) web.setForceDarkAllowed(false);
         root.addView(web, new FrameLayout.LayoutParams(-1,-1));
 
         WebSettings s=web.getSettings();
@@ -65,6 +88,14 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(false);
         s.setSaveFormData(false);
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        if (Build.VERSION.SDK_INT >= 33) {
+            s.setAlgorithmicDarkeningAllowed(false);
+        } else if (Build.VERSION.SDK_INT >= 29) {
+            s.setForceDark(WebSettings.FORCE_DARK_OFF);
+        }
+        // Fresh launches bypass stale HTTP assets without removing the passcode cookie.
+        ServiceWorkerController.getInstance().getServiceWorkerWebSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+        web.clearCache(true);
         s.setSafeBrowsingEnabled(true);
         CookieManager cookies=CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -132,7 +163,23 @@ public class MainActivity extends Activity {
     }
 
     private int dp(int value){return Math.round(value*getResources().getDisplayMetrics().density);}
-    private void openHome(){error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.loadUrl(HOME);}
+    private void openHome(){
+        error.setVisibility(View.GONE);
+        web.setVisibility(View.VISIBLE);
+        web.loadUrl(HOME + "?app=1.0.1&fresh=" + System.currentTimeMillis(),
+            Collections.singletonMap("Cache-Control", "no-cache"));
+    }
+    private void refreshExplicitly(){
+        new AlertDialog.Builder(this).setTitle("Refresh Clayver?")
+            .setMessage("Saved cloud data and your device passcode stay intact. Unsaved changes on this page may be lost.")
+            .setNegativeButton("Cancel",null)
+            .setPositiveButton("Refresh",(dialog,which)->{
+                CookieManager.getInstance().flush();
+                web.clearCache(true);
+                if (isClayver(Uri.parse(web.getUrl()==null?HOME:web.getUrl()))) web.reload();
+                else openHome();
+            }).show();
+    }
     private void showError(){web.setVisibility(View.GONE);error.setVisibility(View.VISIBLE);progress.setVisibility(View.GONE);}
     private boolean isClayver(Uri uri){
         return uri!=null && "https".equalsIgnoreCase(uri.getScheme()) &&
@@ -151,7 +198,12 @@ public class MainActivity extends Activity {
     }
     private void goBack(){
         if(error.getVisibility()==View.VISIBLE){openHome();return;}
-        if(web.canGoBack()) web.goBack(); else finish();
+        if(web.canGoBack()) web.goBack();
+        else new AlertDialog.Builder(this).setTitle("Clayver")
+            .setMessage("Stay on this page, refresh the live design, or close the app.")
+            .setNegativeButton("Stay",null)
+            .setNeutralButton("Refresh",(dialog,which)->refreshExplicitly())
+            .setPositiveButton("Close",(dialog,which)->finish()).show();
     }
     @Override public void onBackPressed(){goBack();}
     @Override protected void onPause(){super.onPause();CookieManager.getInstance().flush();web.onPause();}

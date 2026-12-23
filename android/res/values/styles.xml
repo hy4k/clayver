@@ -1,5 +1,5 @@
 <resources>
-  <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+  <style name="AppBaseTheme" parent="android:style/Theme.Material.Light.NoActionBar">
     <item name="android:fontFamily">sans</item>
     <item name="android:windowBackground">#E8CFBA</item>
     <item name="android:colorAccent">#A16D4E</item>
@@ -9,4 +9,5 @@
     <item name="android:navigationBarColor">#E8CFBA</item>
     <item name="android:windowActionModeOverlay">true</item>
   </style>
+  <style name="AppTheme" parent="AppBaseTheme"/>
 </resources>
