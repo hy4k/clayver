@@ -34,7 +34,7 @@
    }
    if(failures){const n=el('div','Some older browser records could not be imported safely. They have been preserved; do not clear this browser yet.');n.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#fff2dc;color:#62412b;padding:10px;z-index:9999;text-align:center';document.body.append(n);}
  }
- window.ClayverVault={ready,get,put,mutate,id,reopen:false};
+ window.ClayverVault={ready,get,put,mutate,id,reopen:false,resident:(action,extra={})=>raw(action,{...extra,studio:document.body.dataset.project})};
  const showConnection=()=>{heading.textContent='Clayver is taking a moment';hint.textContent='Check your connection and try again. Your ideas are safe in Supabase.';pin.hidden=true;confirm.hidden=true;button.hidden=true;retry.hidden=false;retry.disabled=false;msg.textContent='';overlay.hidden=false;};
  const checkSession=async()=>{overlay.hidden=true;try{await request('check');await complete();}catch(e){if(e.status===401){show();}else{showConnection();}}};
  retry.addEventListener('click',checkSession);
